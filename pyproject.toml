@@ -1,0 +1,33 @@
+[project]
+name = "lab-pytorch-5"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Omar Zouitina", email = "omarzouitina2000@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.5.9",
+    "ddgs>=9.16.1",
+    "ipykernel>=7.4.0",
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-experimental>=0.4.2",
+    "langchain-google-genai>=4.5.3",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-tavily>=0.2.18",
+    "langgraph>=1.2.24",
+    "langgraph-cli[inmem]>=0.4.44",
+    "mcp>=1.30.0",
+    "pypdf>=7.2.0",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.67.0",
+]
+
+[project.scripts]
+lab-pytorch-5 = "lab_pytorch_5:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
