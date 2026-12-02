@@ -12,8 +12,8 @@ LangGraph, MCP, n8n et le RAG multimodal.
 ## Partie A - LangChain
 
 - Création d'un agent avec Gemini.
-- Gestion de la mémoire et des outils.
-- Utilisation des middlewares.
+- Gestion de la mémoire.
+- Utilisation des outils et des middlewares.
 - Création d'un chatbot Agentic RAG.
 
 ## Partie B - LangGraph
@@ -21,18 +21,26 @@ LangGraph, MCP, n8n et le RAG multimodal.
 - Création de graphes et de workflows conditionnels.
 - Développement d'un Agentic RAG.
 - Tests avec LangGraph Studio.
-- Interface Streamlit.
+- Création d'une interface Streamlit.
 
 ## Partie C - MCP
 
-- Serveur MCP proposant deux outils : addition et multiplication.
-- Client MCP Python.
+- Création d'un serveur MCP avec deux outils :
+  addition et multiplication.
+- Tests avec MCP Inspector.
+- Création d'un client MCP Python.
 - Agent LangChain connecté via Streamable HTTP.
 - Agent n8n connecté au serveur MCP.
 - Export du workflow n8n au format JSON.
 
-Le test MCP Inspector reste à réaliser en raison
-d'un problème de connexion au registre npm.
+### Résultats MCP Inspector
+
+| Outil | Entrées | Résultat |
+|---|---|---|
+| Addition | 10 et 5 | 15 |
+| Multiplication | 25 et 8 | 200 |
+
+Les deux tests ont été réalisés avec succès.
 
 ## Partie D - Assistant SAV intelligent
 
@@ -44,8 +52,8 @@ Développement d'un système multi-agents composé de :
 - Un serveur MCP documentaire.
 - Une interface Streamlit.
 
-Les données du manuel et du registre des garanties
-sont fictives et utilisées à des fins pédagogiques.
+Les données du manuel, les images et le registre des
+garanties sont fictifs et utilisés à des fins pédagogiques.
 
 ## Installation
 
@@ -59,6 +67,8 @@ Créer un fichier `.env` contenant :
 GOOGLE_API_KEY=votre_cle_api
 TAVILY_API_KEY=votre_cle_api
 ```
+
+Les clés API ne doivent pas être publiées sur GitHub.
 
 ## Exécution
 
@@ -86,6 +96,16 @@ uv run python mcp_server.py
 uv run python mcp_agent.py
 ```
 
+### MCP Inspector
+
+```bash
+npx @modelcontextprotocol/inspector
+```
+
+Endpoint : http://127.0.0.1:8002/mcp
+
+Transport : Streamable HTTP.
+
 ### Serveur MCP SAV
 
 ```bash
@@ -102,11 +122,13 @@ uv run streamlit run partie_d_sav/app_sav.py --server.port 8502
 
 ## Résultats
 
-- Vérification de la garantie PX200-0042 : réussie.
-- Analyse du pictogramme de l'imprimante : réussie.
+- Vérification des garanties : réussie.
+- Analyse multimodale des images : réussie.
 - Orientation vers les agents spécialisés : réussie.
 - Communication MCP : réussie.
-- Réponses documentaires avec citation des pages : réussie.
+- Tests MCP Inspector : réussis.
+- Agent n8n : opérationnel.
+- Réponses documentaires avec citation des pages : réussies.
 
 ## Technologies utilisées
 
