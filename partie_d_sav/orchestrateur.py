@@ -76,7 +76,15 @@ async def agent_documentaire(state: EtatSAV):
     agent = create_agent(
         model=llm,
         tools=tools,
-        system_prompt="Utilise rag_multimodal et cite les sources."
+       system_prompt="""
+         Tu es un agent documentaire SAV.
+
+        - Utilise obligatoirement l'outil rag_multimodal.
+        - Réponds uniquement à partir du résultat de cet outil.
+        - N'ajoute aucune information non documentée.
+        - Cite les numéros de pages du manuel.
+        - Termine par une rubrique Sources.
+        """
     )
 
     message = (
